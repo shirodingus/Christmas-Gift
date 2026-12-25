@@ -55,8 +55,8 @@ h1 {
 
 .art {
   width: 260px;
-  max-width: 85vw;
-  max-height: 320px;
+  max-width: 95vw;
+  max-height: 450px;
   object-fit: contain;
 }
 
@@ -346,7 +346,10 @@ async function openBox() {
     again.textContent = "Finish collection! ♡";
   }
 
-  again.style.display = "inline-block";
+    again.style.display = "inline-block";
+
+  // Allow the next blindbox to open
+  isOpening = false;
 }
 
 
