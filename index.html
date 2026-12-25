@@ -1,6 +1,8 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,6 +10,7 @@
 <title>A Little Surprise ♡</title>
 
 <style>
+
 * {
   box-sizing: border-box;
 }
@@ -26,44 +29,37 @@ body {
 
 .game {
   width: 100%;
-  max-width: 500px;
+  max-width: 600px;
   padding: 30px 20px;
 }
 
 h1 {
-  font-size: 32px;
+  font-size: 34px;
   margin-bottom: 10px;
 }
 
 #message {
-  margin-bottom: 25px;
-  font-size: 17px;
+  font-size: 18px;
+  margin-bottom: 15px;
 }
 
 #progress {
   font-size: 14px;
-  margin-bottom: 20px;
   color: #b28a9d;
+  margin-bottom: 20px;
 }
 
 #stage {
-  min-height: 320px;
+  min-height: 420px;
   display: flex;
   justify-content: center;
   align-items: center;
 }
 
 .art {
-  width: 450px;
-  max-width: 95vw;
-  max-height: 550px;
-  object-fit: contain;
-}
-
-.character-reveal {
-  width: 450px;
-  max-width: 95vw;
-  max-height: 550px;
+  width: 300px;
+  max-width: 90vw;
+  max-height: 380px;
   object-fit: contain;
 }
 
@@ -76,6 +72,8 @@ h1 {
   transform: scale(1.05);
 }
 
+/* BOX SHAKE */
+
 .shake {
   animation: shake 0.7s ease-in-out;
   pointer-events: none;
@@ -85,25 +83,32 @@ h1 {
   0%, 100% {
     transform: translateX(0) rotate(0);
   }
+
   15% {
     transform: translateX(-12px) rotate(-7deg);
   }
+
   30% {
     transform: translateX(12px) rotate(7deg);
   }
+
   45% {
     transform: translateX(-10px) rotate(-6deg);
   }
+
   60% {
     transform: translateX(10px) rotate(6deg);
   }
+
   75% {
     transform: translateX(-5px) rotate(-3deg);
   }
 }
 
+/* REVEAL ANIMATION */
+
 .reveal {
-  animation: reveal 0.6s ease-out;
+  animation: reveal 0.65s ease-out;
 }
 
 @keyframes reveal {
@@ -111,36 +116,68 @@ h1 {
     opacity: 0;
     transform: scale(0.3);
   }
+
   to {
     opacity: 1;
     transform: scale(1);
   }
 }
 
+/* BIG CHARACTER ART */
+
+.character-reveal {
+  width: 480px;
+  max-width: 95vw;
+  max-height: 600px;
+  object-fit: contain;
+}
+
+/* BUTTON */
+
 button {
   margin-top: 25px;
-  padding: 13px 27px;
+  padding: 14px 30px;
   border: none;
   border-radius: 30px;
   background: #e9b6cb;
   color: white;
-  font-size: 16px;
+  font-size: 17px;
   font-family: Georgia, serif;
   cursor: pointer;
   display: none;
-  transition: background 0.2s;
 }
 
 button:hover {
   background: #d99ab5;
 }
 
+button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+/* COMPLETION SCREEN */
+
 #complete {
-  animation: reveal 0.6s ease-out;
+  animation: reveal 0.65s ease-out;
 }
 
 #complete h2 {
-  font-size: 26px;
+  font-size: 29px;
+}
+
+@media (max-width: 500px) {
+  h1 {
+    font-size: 28px;
+  }
+
+  #stage {
+    min-height: 350px;
+  }
+
+  .character-reveal {
+    max-height: 480px;
+  }
 }
 
 </style>
@@ -153,7 +190,7 @@ button:hover {
   <h1>A Little Surprise! ♡</h1>
 
   <p id="message">
-    Click me!
+    Click the blindbox to see what's inside!
   </p>
 
   <p id="progress">
@@ -161,26 +198,28 @@ button:hover {
   </p>
 
   <div id="stage">
+
     <img
       id="box"
       class="art"
       src="images/box.png"
       alt="Mystery blindbox"
     >
+
   </div>
 
-  <button id="again">
+  <button id="again" type="button">
     Open another! ♡
   </button>
 
 </div>
 
+
 <script>
 
-// =====================================
+// ===================================
 // YOUR 7 CHARACTERS
-// Change filenames here if necessary
-// =====================================
+// ===================================
 
 const characters = [
   "WhiteAngelgirl.png",
@@ -193,28 +232,36 @@ const characters = [
 ];
 
 
-// =====================================
-// LOCAL SAVE SYSTEM
-// =====================================
+// ===================================
+// LOCAL SAVING
+// ===================================
 
 const SAVE_KEY = "christmasBlindboxCollection";
 
 function loadCollection() {
+
   try {
+
     const saved = JSON.parse(
       localStorage.getItem(SAVE_KEY)
     );
 
     if (Array.isArray(saved)) {
+
       return [...new Set(saved)].filter(
         name => characters.includes(name)
       );
+
     }
+
   } catch (error) {
-    console.warn("Could not load saved collection.");
+
+    console.warn("Could not load collection.", error);
+
   }
 
   return [];
+
 }
 
 let collectedCharacters = loadCollection();
@@ -223,21 +270,10 @@ let availableCharacters = characters.filter(
   character => !collectedCharacters.includes(character)
 );
 
-function saveCollection() {
-  try {
-    localStorage.setItem(
-      SAVE_KEY,
-      JSON.stringify(collectedCharacters)
-    );
-  } catch (error) {
-    console.warn("Could not save collection.");
-  }
-}
 
-
-// =====================================
+// ===================================
 // GAME ELEMENTS
-// =====================================
+// ===================================
 
 const stage = document.getElementById("stage");
 const message = document.getElementById("message");
@@ -247,110 +283,139 @@ const again = document.getElementById("again");
 let isOpening = false;
 
 function wait(ms) {
+
   return new Promise(resolve => setTimeout(resolve, ms));
+
 }
 
 
-// =====================================
-// UPDATE COLLECTION COUNTER
-// =====================================
+// ===================================
+// SAVE COLLECTION
+// ===================================
+
+function saveCollection() {
+
+  try {
+
+    localStorage.setItem(
+      SAVE_KEY,
+      JSON.stringify(collectedCharacters)
+    );
+
+  } catch (error) {
+
+    console.warn("Could not save collection.", error);
+
+  }
+
+}
+
+
+// ===================================
+// UPDATE PROGRESS
+// ===================================
 
 function updateProgress() {
+
   progress.textContent =
-    `${collectedCharacters.length} / ${characters.length} collected`;
+    `${collectedCharacters.length} / ${characters.length} collected ♡`;
+
 }
 
 
-// =====================================
-// DISPLAY BLINDBOX
-// =====================================
+// ===================================
+// SHOW BLINDBOX
+// ===================================
 
 function showBox() {
+
   stage.innerHTML = `
+
     <img
       id="box"
       class="art"
       src="images/box.png"
       alt="Mystery blindbox"
     >
+
   `;
 
   document.getElementById("box")
     .addEventListener("click", openBox);
+
 }
 
 
-// =====================================
-// OPEN BLINDBOX
-// =====================================
+// ===================================
+// OPEN THE BLINDBOX
+// ===================================
+
 async function openBox() {
 
-  if (isOpening || availableCharacters.length === 0) {
+  if (isOpening) return;
+
+  if (availableCharacters.length === 0) {
+
+    showCompletion();
+
     return;
+
   }
 
   isOpening = true;
+
   again.style.display = "none";
 
-  // Shake box
+  // SHAKE THE BOX
+
   message.textContent = "Something is inside...! ♡";
 
-  document.getElementById("box").classList.add("shake");
+  const box = document.getElementById("box");
 
-  await wait(700);
+  if (!box) {
 
-  // Explosion
+    isOpening = false;
+
+    return;
+
+  }
+
+  box.classList.add("shake");
+
+  await wait(750);
+
+
+  // EXPLOSION
+
   stage.innerHTML = `
-    <img class="art reveal"
-         src="images/explosion.png"
-         alt="Surprise!">
+
+    <img
+      class="art reveal"
+      src="images/explosion.png"
+      alt="Surprise!"
+    >
+
   `;
 
   message.textContent = "POP!! ♡";
 
-  await wait(900);
+  await wait(1000);
 
-  // Pick random character
-  const randomIndex = Math.floor(
-    Math.random() * availableCharacters.length
-  );
 
-  const character = availableCharacters.splice(randomIndex, 1)[0];
+  // RANDOM UNCOLLECTED CHARACTER
 
-  // Save collection
-  collectedCharacters.push(character);
-  saveCollection();
-  updateProgress();
-
-  // Reveal BIG character
-  stage.innerHTML = `
-    <img class="character-reveal reveal"
-         src="images/${character}"
-         alt="Your character!">
-  `;
-
-  message.textContent = "You got a new character!! ♡";
-
-  again.textContent = availableCharacters.length > 0
-    ? "Open another! ♡"
-    : "Finish collection! ♡";
-
-  again.style.display = "inline-block";
-
-  // IMPORTANT: unlock the game for the next opening
-  isOpening = false;
-}
-  // RANDOM CHARACTER
   const randomIndex = Math.floor(
     Math.random() * availableCharacters.length
   );
 
   const character = availableCharacters.splice(
-    randomIndex, 1
+    randomIndex,
+    1
   )[0];
 
 
   // SAVE CHARACTER
+
   collectedCharacters.push(character);
 
   saveCollection();
@@ -359,35 +424,43 @@ async function openBox() {
 
 
   // REVEAL CHARACTER
+
   stage.innerHTML = `
+
     <img
-      class="art reveal"
+      class="character-reveal reveal"
       src="images/${character}"
       alt="Your character!"
     >
+
   `;
 
   message.textContent = "You got a new character!! ♡";
 
 
-  // NEXT BUTTON
+  // SHOW NEXT BUTTON
+
   if (availableCharacters.length > 0) {
+
     again.textContent = "Open another! ♡";
+
   } else {
+
     again.textContent = "Finish collection! ♡";
+
   }
 
-    again.style.display = "inline-block";
+  again.style.display = "inline-block";
 
-  // Allow the next blindbox to open
+  // UNLOCK THE GAME
   isOpening = false;
+
 }
 
 
-
-// =====================================
-// NEXT BLINDBOX / FINISH COLLECTION
-// =====================================
+// ===================================
+// NEXT BOX
+// ===================================
 
 function resetGame() {
 
@@ -395,18 +468,10 @@ function resetGame() {
 
   if (availableCharacters.length === 0) {
 
-    stage.innerHTML = `
-      <div id="complete">
-        <h2>You collected them all! ♡</h2>
-        <p>Congratulations on completing your collection!</p>
-        <p>7 out of 7 characters collected!</p>
-        <p>Thank you for playing! ♡</p>
-      </div>
-    `;
+    showCompletion();
 
-    message.textContent = "Collection complete! ♡";
-    again.style.display = "none";
     return;
+
   }
 
   showBox();
@@ -417,21 +482,62 @@ function resetGame() {
   updateProgress();
 
   again.style.display = "none";
+
 }
 
 
-// =====================================
-// START GAME / RESTORE SAVED PROGRESS
-// =====================================
+// ===================================
+// COMPLETION SCREEN
+// ===================================
+
+function showCompletion() {
+
+  stage.innerHTML = `
+
+    <div id="complete">
+
+      <h2>You collected them all! ♡</h2>
+
+      <p>Congratulations on completing your collection!</p>
+
+      <p>7 out of 7 characters collected!</p>
+
+      <p>Thank you for playing! ♡</p>
+
+    </div>
+
+  `;
+
+  message.textContent = "Collection complete! ♡";
+
+  updateProgress();
+
+  again.style.display = "none";
+
+}
+
+
+// ===================================
+// BUTTON EVENT
+// ===================================
 
 again.addEventListener("click", resetGame);
+
+
+// ===================================
+// START GAME AND LOAD SAVED PROGRESS
+// ===================================
 
 updateProgress();
 
 if (availableCharacters.length === 0) {
-  resetGame();
+
+  showCompletion();
+
 } else {
+
   showBox();
+
 }
 
 </script>
