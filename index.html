@@ -60,6 +60,13 @@ h1 {
   object-fit: contain;
 }
 
+  .character-reveal {
+  width: 420px;
+  max-width: 95vw;
+  max-height: 500px;
+  object-fit: contain;
+}
+
 #box {
   cursor: pointer;
   transition: transform 0.2s;
@@ -296,13 +303,13 @@ async function openBox() {
 
 
   // EXPLOSION
-  stage.innerHTML = `
-    <img
-      class="art reveal"
-      src="images/explosion.png"
-      alt="Surprise!"
-    >
-  `;
+stage.innerHTML = `
+  <img
+    class="art character-reveal reveal"
+    src="images/${character}"
+    alt="Your character!"
+  >
+`;
 
   message.textContent = "POP!! ♡";
 
