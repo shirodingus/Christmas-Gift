@@ -54,16 +54,16 @@ h1 {
 }
 
 .art {
-  width: 260px;
+  width: 450px;
   max-width: 95vw;
-  max-height: 450px;
+  max-height: 550px;
   object-fit: contain;
 }
 
-  .character-reveal {
-  width: 420px;
+.character-reveal {
+  width: 450px;
   max-width: 95vw;
-  max-height: 500px;
+  max-height: 550px;
   object-fit: contain;
 }
 
@@ -283,7 +283,6 @@ function showBox() {
 // =====================================
 // OPEN BLINDBOX
 // =====================================
-
 async function openBox() {
 
   if (isOpening || availableCharacters.length === 0) {
@@ -293,29 +292,54 @@ async function openBox() {
   isOpening = true;
   again.style.display = "none";
 
-  // SHAKE
+  // Shake box
   message.textContent = "Something is inside...! ♡";
 
-  document.getElementById("box")
-    .classList.add("shake");
+  document.getElementById("box").classList.add("shake");
 
   await wait(700);
 
-
-  // EXPLOSION
-stage.innerHTML = `
-  <img
-    class="art character-reveal reveal"
-    src="images/${character}"
-    alt="Your character!"
-  >
-`;
+  // Explosion
+  stage.innerHTML = `
+    <img class="art reveal"
+         src="images/explosion.png"
+         alt="Surprise!">
+  `;
 
   message.textContent = "POP!! ♡";
 
   await wait(900);
 
+  // Pick random character
+  const randomIndex = Math.floor(
+    Math.random() * availableCharacters.length
+  );
 
+  const character = availableCharacters.splice(randomIndex, 1)[0];
+
+  // Save collection
+  collectedCharacters.push(character);
+  saveCollection();
+  updateProgress();
+
+  // Reveal BIG character
+  stage.innerHTML = `
+    <img class="character-reveal reveal"
+         src="images/${character}"
+         alt="Your character!">
+  `;
+
+  message.textContent = "You got a new character!! ♡";
+
+  again.textContent = availableCharacters.length > 0
+    ? "Open another! ♡"
+    : "Finish collection! ♡";
+
+  again.style.display = "inline-block";
+
+  // IMPORTANT: unlock the game for the next opening
+  isOpening = false;
+}
   // RANDOM CHARACTER
   const randomIndex = Math.floor(
     Math.random() * availableCharacters.length
@@ -360,6 +384,7 @@ stage.innerHTML = `
 }
 
 
+
 // =====================================
 // NEXT BLINDBOX / FINISH COLLECTION
 // =====================================
@@ -381,7 +406,6 @@ function resetGame() {
 
     message.textContent = "Collection complete! ♡";
     again.style.display = "none";
-
     return;
   }
 
@@ -405,13 +429,9 @@ again.addEventListener("click", resetGame);
 updateProgress();
 
 if (availableCharacters.length === 0) {
-
   resetGame();
-
 } else {
-
   showBox();
-
 }
 
 </script>
